@@ -20,11 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const statPrestasi = document.getElementById('stat-prestasi');
     const statOrganisasi = document.getElementById('stat-organisasi'); 
 
-    const fullText = "Informatics Engineering Student & Big Data Enthusiast. Aktif di IRC ITPLN dan fokus pada Data Engineering, Riset Ilmiah, serta implementasi solusi teknologi yang berdampak.";
+    const fullText = "Active in IRC ITPLN, focusing on Data Engineering, Scientific Research, and technological solution implementation. My interests also strongly include IoT, Robotics, Machine Learning, and Artificial Intelligence (AI).";
 
-    // =========================================
+    
     // 1. TYPING EFFECT 
-    // =========================================
+    
     let typingTimeout;
     const startTyping = (text, element, delay = 30) => {
         clearTimeout(typingTimeout);
@@ -44,9 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
         type();
     };
 
-    // =========================================
+    
     // 2. DYNAMIC STATISTIC COUNTER 
-    // =========================================
     
     const updateProjectStats = (stats) => {
         if (statProyek) statProyek.textContent = stats.proyek;
@@ -54,9 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (statPrestasi) statPrestasi.textContent = stats.prestasi;
     };
 
-    // =========================================
+    
     // 3. FILTER PROJECT (FIXED DUAL TAGGING & COUNTING FOR STATS)
-    // =========================================
+   
     
     const runFilter = (filterTag) => {
         // Inisialisasi hitungan (proyek akan menghitung event dan riset)
@@ -93,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.opacity = 1;
                 card.style.transform = 'translateY(0)';
 
-                // LOGIKA PENGHITUNGAN
+                // PENGHITUNGAN
                 
                 // 1. Hitung ke Proyek (Writing and Research): Jika tipenya riset, event, atau proyek
                 if (type === 'riset' || type === 'event' || type === 'proyek') {
@@ -134,9 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 100); 
 
 
-    // =========================================
+    
     // 4. TERMINAL LOGIC (TIDAK DIUBAH)
-    // =========================================
+    
     const commands = {
         'help': () => {
             addOutput('--- Available Commands ---', '#38bdf8');
@@ -197,11 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // =========================================
+    
     // 5. OTHER LOGIC (Modal, Animation, Tilt, dll.)
-    // =========================================
-
-    // SCROLL PROGRESS BAR (TIDAK DIUBAH)
+        // SCROLL PROGRESS BAR (TIDAK DIUBAH)
     const progressBar = document.createElement('div');
     progressBar.id = 'progressBar';
     progressBar.style.cssText = 'position: fixed; top: 0; left: 0; height: 4px; background-color: var(--accent-blue); z-index: 50; transition: width 0.1s linear;';
@@ -221,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', updateProgressBar);
     
-    // THEME & MATRIX MODE (TIDAK DIUBAH)
+    // THEME & MATRIX MODE
     const applyTheme = (theme) => {
         html.classList.remove('matrix', 'dark');
         if (theme === 'matrix') {
@@ -266,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    // MODAL LOGIC (FIXED: Lightbox terintegrasi)
+    // MODAL LOGIC 
     document.querySelectorAll('.clickable-item').forEach(item => {
         item.addEventListener('click', () => {
             const title = item.getAttribute('data-title') || 'Detail Item';
@@ -351,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     
-    // FADE IN ANIMATION (TIDAK DIUBAH)
+    // FADE IN ANIMATION 
     const fadeInObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -363,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in-up').forEach(el => fadeInObserver.observe(el));
     
-    // 3D TILT EFFECT (TIDAK DIUBAH)
+    // 3D TILT EFFECT 
     const heroContainer = document.getElementById('hero-intro-content');
     if (heroContainer) { 
         heroContainer.addEventListener('mousemove', (e) => {
